@@ -6,8 +6,8 @@ description: Thermodynamic Evaluation of the Effects of Replacing the Refrigeran
 #technologies:
 # - None
 featured: true   # change to true to always show this project on your home page
-image: /assets/images/fridge.png
-imagealt: Line-art CAD drawing of a refrigerator containing all the components of the refrigeration cycle
+image: /assets/images/thermo-car.png
+imagealt: Line-art CAD drawing of an automobile containing all the components of the refrigeration cycle
 ---
 
 <div id="pdf-container"></div>
