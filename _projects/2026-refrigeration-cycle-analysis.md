@@ -1,36 +1,14 @@
 ---
-layout: analysis
+layout: project
 title: Refrigeration Cycle Analysis
-description: Class Project for Thermodynamics
+description: Thermodynamic Evaluation of the Effects of Replacing the Refrigerant in a Simplified Refrigeration Cycle
+
 technologies:
   - None
 featured: true   # change to true to always show this project on your home page
 image: /assets/images/radio-machine-cad.jpg
 imagealt: Line-art CAD drawing of a vintage tabletop radio, with four vacuum tubes and a tuning coil mounted above the dial and speaker grilles
 ---
-
-<a href="{{ '/' | relative_url }}"
-   style="display: inline-block;
-          margin: 20px 0;
-          color: #555;
-          font-size: 16px;
-          text-decoration: none;">
-  &larr; Back to Projects
-</a>
-
-<div style="text-align: center; margin: 40px auto; max-width: 750px;">
-  <h1 style="font-size: 32px; margin-bottom: 12px;">
-    Refrigeration Cycle Analysis
-  </h1>
-  <p style="font-size: 18px; color: #666;">
-    Thermodynamic Evaluation of the Effects of Replacing
-    the Refrigerant in a Simplified Refrigeration Cycle
-  </p>
-  <p style="font-size: 14px; color: #888;">
-    Mechanical Engineering | Fall 2026
-  </p>
-  <hr>
-</div>
 
 <div id="pdf-container"></div>
 
