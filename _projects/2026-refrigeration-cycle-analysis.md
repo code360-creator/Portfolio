@@ -9,6 +9,15 @@ image: /assets/images/radio-machine-cad.jpg
 imagealt: Line-art CAD drawing of a vintage tabletop radio, with four vacuum tubes and a tuning coil mounted above the dial and speaker grilles
 ---
 
+<a href="{{ '/' | relative_url }}"
+   style="display: inline-block;
+          margin: 20px 0;
+          color: #555;
+          font-size: 16px;
+          text-decoration: none;">
+  &larr; Back to Projects
+</a>
+
 <div style="text-align: center; margin: 40px auto; max-width: 750px;">
   <h1 style="font-size: 32px; margin-bottom: 12px;">
     Refrigeration Cycle Analysis
