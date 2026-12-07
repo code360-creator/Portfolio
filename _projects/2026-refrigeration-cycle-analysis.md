@@ -3,8 +3,8 @@ layout: project
 title: Refrigeration Cycle Analysis
 description: Thermodynamic Evaluation of the Effects of Replacing the Refrigerant in a Simplified Refrigeration Cycle
 
-#technologies:
-# - None
+technologies:
+ - None
 featured: true   # change to true to always show this project on your home page
 image: /assets/images/thermo_car.png
 imagealt: Line-art CAD drawing of an automobile containing all the components of the refrigeration cycle
