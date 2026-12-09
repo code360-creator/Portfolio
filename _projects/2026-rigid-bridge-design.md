@@ -6,8 +6,8 @@ description: Thermodynamic Evaluation of the Effects of Replacing the Refrigeran
 technologies:
  - None
 featured: true   # change to true to always show this project on your home page
-image: /assets/images/old-radio.jpg
-imagealt: Line-art drawing of an old radio
+image: /assets/images/bridge.jpg
+imagealt: Line-art drawing of a bridge
 ---
 
 <div id="pdf-container"></div>
