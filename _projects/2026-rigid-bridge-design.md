@@ -1,7 +1,7 @@
 ---
 layout: project
-title: Refrigeration Cycle Analysis
-description: Thermodynamic Evaluation of the Effects of Replacing the Refrigerant in a Simplified Refrigeration Cycle
+title: Truss Analysis
+description: Truss Analysis of Different Truss Constraints to Determine the Best Material and Geometry
 
 technologies:
  - None
