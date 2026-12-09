@@ -1,36 +1,99 @@
 ---
 layout: project
-title: Bridge Design
-description: Statics Class Project
+title: Refrigeration Cycle Analysis
+description: Thermodynamic Evaluation of the Effects of Replacing the Refrigerant in a Simplified Refrigeration Cycle
+
 technologies:
-  - MATLAB
-  - Python
+ - None
 featured: true   # change to true to always show this project on your home page
-image: /assets/images/function-graph.png
-imagealt: Line plot titled "Analysis of Standard Functions" showing sin(x), cos(x) and 0.1*tan(x) for x from 0 to 10
+image: /assets/images/old-radio.jpg
+imagealt: Line-art drawing of an old radio
 ---
 
-> 📄 **Example page.** Replace all of it with your own project. The Latin text below is
-> filler, here to show what a finished page looks like.
+<div id="pdf-container"></div>
 
-As part of a class project...Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut nec accumsan leo. Pellentesque ornare orci enim, vitae vestibulum nibh rutrum in. Donec pharetra risus nec ipsum fringilla, et mattis tortor auctor. Duis tortor ante, posuere ut odio a, scelerisque interdum purus. Pellentesque ornare orci enim, vitae vestibulum nibh rutrum in. Donec pharetra risus nec ipsum fringilla, et mattis tortor auctor. Duis tortor ante, posuere ut odio a, scelerisque interdum purus. Aenean faucibus luctus est, sed bibendum tellus. Nulla et magna urna. Morbi a ipsum sollicitudin, rhoncus risus volutpat, ultricies nunc. Quisque mollis finibus ante id imperdiet. Quisque vehicula elit sit amet felis facilisis fermentum.
+<style>
+#pdf-container {
+  max-width: 850px;
+  width: 100%;
+  margin: 30px auto;
+}
 
+#pdf-container canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+</style>
 
-Aenean faucibus luctus est, sed bibendum tellus. Nulla et magna urna. Morbi a ipsum sollicitudin, rhoncus risus volutpat, ultricies nunc. Quisque mollis finibus ante id imperdiet. Quisque vehicula elit sit amet felis facilisis fermentum.
+<script type="module">
+import * as pdfjsLib from
+'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs';
 
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
 
-This is how I solved the problem:
+const pdf = await pdfjsLib.getDocument(
+  "{{ '/assets/StaticsPortfolioProject.pdf' | relative_url }}"
+).promise;
 
-```python
-import numpy as np
-import matplotlib.pyplot as plt
+const container =
+  document.getElementById('pdf-container');
 
-x = np.linspace(0, 10, 500)
-plt.plot(x, np.sin(x), label="sin(x)")
-plt.plot(x, np.cos(x), label="cos(x)")
-plt.legend()
-```
+for (let i = 1; i <= pdf.numPages; i++) {
+  const page = await pdf.getPage(i);
+  const viewport = page.getViewport({scale: 2});
 
-Aenean tincidunt aliquam arcu, in euismod dui dapibus eu. In placerat, mi et ultrices consequat, quam ligula cursus mauris, in semper neque nibh at est. Maecenas hendrerit dignissim porta. Phasellus nec fringilla dolor. Etiam efficitur nisi sit amet velit pharetra feugiat. Etiam ultrices turpis at leo semper, eleifend scelerisque neque malesuada. Aliquam molestie congue rhoncus. Donec blandit neque dolor, nec tristique mi pretium ac. Mauris tincidunt ullamcorper magna, nec pellentesque mi sagittis quis.
+  const temp = document.createElement('canvas');
+  temp.width = viewport.width;
+  temp.height = viewport.height;
 
+  const ctx = temp.getContext('2d');
 
+  await page.render({
+    canvasContext: ctx,
+    viewport: viewport
+  }).promise;
+
+  const pixels = ctx.getImageData(
+    0, 0, temp.width, temp.height
+  ).data;
+
+  let top = temp.height;
+  let bottom = 0;
+
+  for (let y = 0; y < temp.height; y++) {
+    for (let x = 0; x < temp.width; x++) {
+      const p = (y * temp.width + x) * 4;
+
+      if (pixels[p] < 240 ||
+          pixels[p+1] < 240 ||
+          pixels[p+2] < 240) {
+        top = Math.min(top, y);
+        bottom = Math.max(bottom, y);
+        break;
+      }
+    }
+  }
+
+  if (bottom < top) continue;
+
+  const padding = 20;
+  top = Math.max(0, top - padding);
+  bottom = Math.min(temp.height - 1, bottom + padding);
+
+  const canvas = document.createElement('canvas');
+  canvas.width = temp.width;
+  canvas.height = bottom - top + 1;
+
+  canvas.getContext('2d').drawImage(
+    temp, 0, top, temp.width, canvas.height,
+    0, 0, canvas.width, canvas.height
+  );
+
+  container.appendChild(canvas);
+}
+</script>
